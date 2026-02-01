@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Valentine ❤️</title>
+    <style>
+        body { background-color: #ffdde1; text-align: center; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; height: 100vh; display: flex; align-items: center; justify-content: center; margin: 0; overflow: hidden; }
+        .card { background: white; padding: 40px; border-radius: 30px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); width: 80%; max-width: 400px; }
+        h1 { color: #d63384; font-size: 24px; }
+        .gif { width: 100%; border-radius: 15px; margin: 20px 0; }
+        .btn-group { display: flex; justify-content: space-around; align-items: center; height: 100px; position: relative; }
+        button { padding: 15px 25px; font-size: 18px; border: none; border-radius: 50px; cursor: pointer; transition: 0.3s; font-weight: bold; }
+        #yesBtn { background-color: #ff4d6d; color: white; }
+        #noBtn { background-color: #8a8a8a; color: white; position: absolute; z-index: 100; }
+    </style>
+</head>
+<body>
+    <div class="card" id="mainCard">
+        <h1>Will you be my Valentine? ❤️</h1>
+        <img class="gif" src="https://media1.giphy.com/media/v1.Y2lkPTc5MGI3NjExM2Zic3R4bmh6eHB6Z3R6eHB6Z3R6eHB6Z3R6eHB6Z3R6eHB6JmVwPXYxX2ludGVybmFsX2dpZl9ieV9pZCZjdD1n/c7QVD2pMCc4T6/giphy.gif" alt="Cute Bear">
+        <div class="btn-group">
+            <button id="yesBtn" onclick="celebrate()">Yes!</button>
+            <button id="noBtn" onmouseover="moveButton()" onclick="moveButton()">No</button>
+        </div>
+    </div>
+
+    <script>
+        function moveButton() {
+            const btn = document.getElementById('noBtn');
+            const x = Math.random() * (window.innerWidth - btn.offsetWidth);
+            const y = Math.random() * (window.innerHeight - btn.offsetHeight);
+            btn.style.left = x + 'px';
+            btn.style.top = y + 'px';
+        }
+
+        function celebrate() {
+            const card = document.getElementById('mainCard');
+            card.innerHTML = `
+                <h1>Yaaaay! I Knew it! ❤️🎉</h1>
+                <img class="gif" src="https://media2.giphy.com/media/v1.Y2lkPTc5MGI3NjExM2Zic3R4bmh6eHB6Z3R6eHB6Z3R6eHB6Z3R6eHB6Z3R6eHB6JmVwPXYxX2ludGVybmFsX2dpZl9ieV9pZCZjdD1n/K976VvI9I2j9m/giphy.gif">
+                <p style="color: #ff4d6d; font-weight: bold;">See you on Feb 14th! 🌹</p>
+            `;
+        }
+    </script>
+</body>
+</html>
